@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State level javelin championship</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Noto+Sans+Kannada:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1B1B3A;background:#fff}
+html{scroll-behavior:smooth}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+.df{font-family:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;text-transform:uppercase;font-weight:800;line-height:.95}
+.kn{font-family:'Noto Sans Kannada','Plus Jakarta Sans',sans-serif}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:35px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;border:0;cursor:pointer;color:#fff;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.tk{display:flex;width:max-content;animation:tk 40s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.nv{display:flex}.hb{display:none}
+@media(max-width:860px){.nv{display:none}.hb{display:flex}}
+@media(max-width:520px){.rg{display:none}}
+@media(max-width:360px){.lgi{display:none}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7B6CFF;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<div style="background:#fff;overflow-x:clip">
+
+<!-- Ticker -->
+<div style="background:#00035A;color:#fff;overflow:hidden;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.08em;padding:10px 0">
+  <div class="tk">
+    <sc-for list="{{ ticker }}" as="t" hint-placeholder-count="6"><span style="display:inline-flex;align-items:center;gap:28px;padding-right:28px">{{ t.text }}<span aria-hidden="true" style="color:#F2B705;font-size:9px">&#9679;</span></span></sc-for>
+  </div>
+</div>
+
+<!-- Header -->
+<header style="position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 1px 0 #E3E4EF">
+  <div style="max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+    <a href="#home" aria-label="State Level Javelin Championship, Sirsi 2026, back to top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:#00035A">
+      <svg class="lgi" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#00035A"/><path d="M10 33 L32 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M34 10 L24 11 L33 20 Z" fill="#F2B705"/><path d="M9 38h26" stroke="#FF4D6D" stroke-width="3" stroke-linecap="round"/></svg>
+      <span style="display:flex;flex-direction:column;gap:3px">
+        <span class="df" style="font-size:21px">State Level Javelin</span>
+        <span style="font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#4A4A68;line-height:1">CHAMPIONSHIP · SIRSI</span>
+      </span>
+    </a>
+    <nav class="nv" aria-label="Main" style="align-items:center;gap:28px;font-weight:600;font-size:15px;color:#1B1B3A">
+      <a href="#about" style="text-decoration:none">About</a>
+      <a href="#champion" style="text-decoration:none">Champion</a>
+      <a href="#categories" style="text-decoration:none">Categories</a>
+      <a href="#prizes" style="text-decoration:none">Prizes</a>
+      <a href="#when" style="text-decoration:none">Venue</a>
+      <a href="#contact" style="text-decoration:none">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:12px">
+      <a href="#register" class="cta rg" style="background:{{accent}}">Register now</a>
+      <button class="hb" onClick="{{ toggleMenu }}" aria-label="Open menu" aria-expanded="{{ menuExpanded }}" style="width:48px;height:48px;border-radius:14px;border:1.5px solid #C9CCDD;background:#fff;color:#00035A;align-items:center;justify-content:center;cursor:pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav aria-label="Mobile" style="display:flex;flex-direction:column;padding:6px 20px 18px;border-top:1px solid #E3E4EF;background:#fff">
+      <a href="#about" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">About</a>
+      <a href="#champion" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">Champion</a>
+      <a href="#categories" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">Categories</a>
+      <a href="#prizes" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">Prizes</a>
+      <a href="#when" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">Venue</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="padding:13px 0;font-weight:600;text-decoration:none">Contact</a>
+      <a href="#register" onClick="{{ closeMenu }}" class="cta" style="background:{{accent}};margin-top:8px">Register now</a>
+    </nav>
+  </sc-if>
+</header>
+
+<!-- Hero -->
+<section id="home" style="background:linear-gradient(160deg,#00035A 0%,#150E6B 55%,#2A1A78 100%);color:#fff;overflow:hidden">
+  <div style="max-width:1180px;margin:0 auto;padding:56px 20px 64px;display:flex;flex-wrap:wrap;align-items:center;gap:40px">
+    <div style="flex:1 1 460px;min-width:0;display:flex;flex-direction:column;gap:22px">
+      <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:35px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">First time in Karnataka's history</span>
+      <h1 class="df" style="font-size:clamp(46px,8.4vw,100px);letter-spacing:.005em">State Level Javelin Championship<br><span style="color:#F2B705">Sirsi 2026</span></h1>
+      <p style="font-size:19px;line-height:1.55;color:rgba(255,255,255,.9);max-width:560px">A state level javelin throw competition with cash prizes, for boys and girls from under 10 to 35 and above.</p>
+      <p class="kn" lang="kn" style="font-size:17px;font-weight:500;color:#F2B705;line-height:1.6">ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ – ನಗದು ಬಹುಮಾನದ ಜಾವೆಲಿನ್ ಸ್ಪರ್ಧೆ</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:15px;font-weight:600">
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          {{ dateLine }}
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;background:rgba(255,255,255,.1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Sirsi Marikamba Stadium
+        </span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+        <a href="#register" class="cta" style="background:{{accent}}">Register now · ₹100</a>
+        <a href="#categories" class="cta" style="background:transparent;border:2px solid rgba(255,255,255,.7)">View categories</a>
+      </div>
+      <div role="timer" aria-label="Countdown to 27 December 2026" style="display:flex;flex-direction:column;gap:10px;margin-top:6px">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82)">{{ cdLabel }}</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ cdUnits }}" as="u" hint-placeholder-count="4"><div style="min-width:78px;padding:12px 10px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;gap:4px"><span class="df" style="font-size:42px;font-variant-numeric:tabular-nums">{{ u.v }}</span><span style="font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82)">{{ u.l }}</span></div></sc-for>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1 1 340px;min-width:0;display:flex;justify-content:center">
+      <div style="position:relative;width:100%;max-width:440px;padding:0 0 30px 18px;box-sizing:border-box">
+        <svg viewBox="0 0 520 440" aria-hidden="true" style="position:absolute;right:-70px;bottom:-60px;width:125%;height:auto;pointer-events:none">
+          <g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2">
+            <ellipse cx="260" cy="420" rx="250" ry="150"/>
+            <ellipse cx="260" cy="420" rx="205" ry="118"/>
+            <ellipse cx="260" cy="420" rx="160" ry="86"/>
+            <ellipse cx="260" cy="420" rx="115" ry="54"/>
+          </g>
+          <path d="M96 392 Q270 10 472 152" fill="none" stroke="#F2B705" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/>
+        </svg>
+        <img src="/_blob/669315407939cb9cfedfc6a6fdd1e03f" alt="A javelin thrower in a blue India vest, bib 1446, about to release the javelin" style="position:relative;display:block;width:100%;height:auto;aspect-ratio:3 / 4;object-fit:cover;object-position:50% 20%;border-radius:28px;border:4px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.4)">
+        <span style="position:absolute;top:16px;right:16px;padding:8px 14px;border-radius:35px;background:rgba(0,3,90,.85);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em">{{ dateLine }} · Sirsi</span>
+        <img src="/_blob/3f4d6780e99984f52b25e92500a984d6" alt="A smiling athlete in a tricolour scarf biting a medal and making a victory sign" style="position:absolute;left:0;bottom:0;width:44%;height:auto;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 30%;border-radius:20px;border:4px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.35)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section aria-label="Event at a glance" style="background:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:44px 20px;display:flex;flex-wrap:wrap;gap:16px">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4"><div style="flex:1 1 220px;min-width:0;padding:6px 0 6px 18px;border-left:5px solid #D90429;display:flex;flex-direction:column;gap:6px"><span class="df" style="font-size:56px;color:#00035A;font-variant-numeric:tabular-nums">{{ s.v }}</span><span style="font-size:15px;font-weight:600;color:#4A4A68;line-height:1.4">{{ s.l }}</span></div></sc-for>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" style="background:#F2F3F8">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+    <div style="flex:1.3 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">Karnataka's first javelin throw with cash prizes</h2>
+      <p style="font-size:18px;line-height:1.65;color:#2F2F50;max-width:620px">Throwers from under 10 to 35 and above can compete across 12 categories for boys and girls. The competition takes place at Sirsi Marikamba Stadium on 27 December, with cash prizes for the top three in eight categories and medals in the rest.</p>
+    </div>
+    <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid #E3E4EF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span style="font-weight:700;font-size:17px">Boys and girls</span></div>
+      <div style="display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid #E3E4EF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span style="font-weight:700;font-size:17px">Under 10 up to 35 and above</span></div>
+      <div style="display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid #E3E4EF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span style="font-weight:700;font-size:17px">Javelin and ball throw events</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Champion -->
+<section id="champion" style="background:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+    <div style="flex:1 1 440px;min-width:0;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+      <img src="/_blob/5ab049644712f8c91441b7a328547469" alt="Kashinath Naik holding up a medal on a Delhi 2010 ribbon, with a tricolour around his shoulders" style="flex:1 1 200px;min-width:0;max-width:100%;aspect-ratio:1 / 1;height:auto;object-fit:cover;object-position:50% 20%;border-radius:24px;box-shadow:0 14px 34px rgba(0,3,90,.18)">
+      <img src="/_blob/732f70b0d7d03e80c5eb1e543dcab7b2" alt="Kashinath Naik in a blazer holding a large silver trophy in front of a Services Sports Control Board banner" style="flex:1 1 200px;min-width:0;max-width:100%;aspect-ratio:1 / 1;height:auto;object-fit:cover;object-position:50% 30%;border-radius:24px;margin-top:32px;box-shadow:0 14px 34px rgba(0,3,90,.18)">
+    </div>
+    <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:18px">
+      <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">Meet the champion</h2>
+      <p class="df" style="font-size:clamp(36px,4.8vw,56px);color:#D90429">Kashinath Naik</p>
+      <p style="font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2A1A78;line-height:1.5">Javelin thrower · 2010 Commonwealth Games bronze medallist</p>
+      <p style="font-size:17px;line-height:1.65;color:#2F2F50;max-width:540px">Kashinath Naik is a javelin thrower from Sirsi in Uttara Kannada. He won the javelin bronze at the 2010 Commonwealth Games in Delhi with a throw of 74.29 metres. He serves in the Indian Army and later turned to coaching, training Neeraj Chopra at the Army's Patiala centre from 2015 to 2017.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <span style="padding:9px 14px;border-radius:35px;background:#F2F3F8;border:1px solid #E3E4EF;font-size:14px;font-weight:600">From Sirsi, Uttara Kannada</span>
+        <span style="padding:9px 14px;border-radius:35px;background:#F2F3F8;border:1px solid #E3E4EF;font-size:14px;font-weight:600">Bronze, Delhi 2010</span>
+        <span style="padding:9px 14px;border-radius:35px;background:#F2F3F8;border:1px solid #E3E4EF;font-size:14px;font-weight:600">74.29 m at the Games</span>
+        <span style="padding:9px 14px;border-radius:35px;background:#F2F3F8;border:1px solid #E3E4EF;font-size:14px;font-weight:600">Personal best 77.33 m</span>
+      </div>
+            <a href="#register" class="cta" style="align-self:flex-start;background:{{accent}}">Register for the championship</a>
+    </div>
+  </div>
+</section>
+
+<!-- Statement band -->
+<section style="background:linear-gradient(120deg,#00035A 0%,#2A1A78 100%);color:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:80px 20px;display:flex;flex-direction:column;gap:22px">
+    <h2 class="df" style="font-size:clamp(44px,8vw,96px)">First time in Karnataka.<br><span style="color:#F2B705">Cash prizes for javelin.</span><br>Entry only ₹100.</h2>
+    <p class="kn" lang="kn" style="font-size:18px;font-weight:500;color:rgba(255,255,255,.9);line-height:1.6">ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ ನಗದು ಬಹುಮಾನದೊಂದಿಗೆ ಜಾವೆಲಿನ್ ಥ್ರೋ ಸ್ಪರ್ಧೆ</p>
+  </div>
+</section>
+
+<!-- When and where -->
+<section id="when" style="background:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-direction:column;gap:32px">
+    <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">When and where</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <article style="flex:1 1 420px;min-width:0;background:linear-gradient(135deg,#2A1A78 0%,#00035A 100%);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <h3 class="df" style="font-size:40px">When</h3>
+        <p style="font-size:24px;font-weight:700;line-height:1.3">{{ dateLong }}</p>
+        <p style="font-size:16px;line-height:1.6;color:rgba(255,255,255,.88)">Reporting time and the event schedule: [to be announced by the organisers].</p>
+      </article>
+      <article style="flex:1 1 420px;min-width:0;background:linear-gradient(135deg,#2A1A78 0%,#00035A 100%);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:14px">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F2B705" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3 class="df" style="font-size:40px">Where</h3>
+        <p style="font-size:24px;font-weight:700;line-height:1.3">Sirsi Marikamba Stadium</p>
+        <p style="font-size:16px;line-height:1.6;color:rgba(255,255,255,.88)">Sirsi, Uttara Kannada, Karnataka</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Sirsi+Marikamba+Stadium" class="cta" style="align-self:flex-start;background:#fff;color:#00035A;margin-top:4px">Open in Google Maps</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Highlights -->
+<section style="background:#F2F3F8">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-direction:column;gap:32px">
+    <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">Why throw at Sirsi</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <article style="flex:1 1 250px;min-width:0;background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid #E3E4EF">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></svg>
+        <h3 class="df" style="font-size:30px;color:#00035A">First in Karnataka</h3>
+        <p style="font-size:16px;line-height:1.6;color:#2F2F50">The first javelin throw competition with cash prizes in Karnataka's history.</p>
+      </article>
+      <article style="flex:1 1 250px;min-width:0;background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid #E3E4EF">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12M6 9h12M6 4c6.5 0 8.5 2 8.5 5s-2 5-8.5 5l8 6"/></svg>
+        <h3 class="df" style="font-size:30px;color:#00035A">Cash prizes</h3>
+        <p style="font-size:16px;line-height:1.6;color:#2F2F50">{{ ladder }} for the top three in {{ cashCount }} categories.</p>
+      </article>
+      <article style="flex:1 1 250px;min-width:0;background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid #E3E4EF">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>
+        <h3 class="df" style="font-size:30px;color:#00035A">Medals too</h3>
+        <p style="font-size:16px;line-height:1.6;color:#2F2F50">1st, 2nd and 3rd medals for the under 10 ball throw and the 35 and above group.</p>
+      </article>
+      <article style="flex:1 1 250px;min-width:0;background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;border:1px solid #E3E4EF">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D90429" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg>
+        <h3 class="df" style="font-size:30px;color:#00035A">Boys and girls</h3>
+        <p style="font-size:16px;line-height:1.6;color:#2F2F50">Separate categories for boys and girls, from under 10 to 35 and above.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section id="categories" style="background:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
+      <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">Categories</h2>
+      <div role="group" aria-label="Show boys or girls categories" style="display:flex;gap:10px">
+        <button onClick="{{ pickBoys }}" aria-pressed="{{ boysPressed }}" style="min-height:48px;padding:0 30px;border-radius:35px;border:2px solid #00035A;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:{{ boysBg }};color:{{ boysFg }}">Boys</button>
+        <button onClick="{{ pickGirls }}" aria-pressed="{{ girlsPressed }}" style="min-height:48px;padding:0 30px;border-radius:35px;border:2px solid #00035A;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:{{ girlsBg }};color:{{ girlsFg }}">Girls</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px">
+      <sc-for list="{{ tabCats }}" as="c" hint-placeholder-count="6">
+        <article style="flex:1 1 330px;min-width:0;background:#fff;border:1px solid #D9DBEA;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 28px rgba(0,3,90,.07)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span class="df" style="flex:none;min-width:68px;height:68px;border-radius:18px;background:#00035A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px">{{ c.badge }}</span>
+            <div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+              <h3 class="df" style="font-size:28px;color:#00035A">{{ c.event }}</h3>
+              <p style="font-size:14px;color:#4A4A68;font-weight:600">{{ c.age }} · {{ c.gl }}</p>
+            </div>
+          </div>
+          <span style="align-self:flex-start;padding:5px 12px;border-radius:35px;background:#F2F3F8;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2A1A78">{{ c.tag }}</span>
+          <sc-if value="{{ c.isCash }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;gap:10px">
+              <div style="flex:1 1 0;min-width:0;text-align:center;padding:12px 6px;border-radius:14px;background:#F2F3F8;border-top:5px solid #F2B705"><div style="font-size:12px;font-weight:700;color:#4A4A68">1st</div><div class="df" style="font-size:26px;color:#00035A;margin-top:4px">{{ c.p1 }}</div></div>
+              <div style="flex:1 1 0;min-width:0;text-align:center;padding:12px 6px;border-radius:14px;background:#F2F3F8;border-top:5px solid #AEB4C6"><div style="font-size:12px;font-weight:700;color:#4A4A68">2nd</div><div class="df" style="font-size:26px;color:#00035A;margin-top:4px">{{ c.p2 }}</div></div>
+              <div style="flex:1 1 0;min-width:0;text-align:center;padding:12px 6px;border-radius:14px;background:#F2F3F8;border-top:5px solid #C07A3A"><div style="font-size:12px;font-weight:700;color:#4A4A68">3rd</div><div class="df" style="font-size:26px;color:#00035A;margin-top:4px">{{ c.p3 }}</div></div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ c.isMedal }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:10px">
+              <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:#F2F3F8"><svg width="34" height="34" viewBox="0 0 24 24" fill="#F2B705" stroke="#7A5C00" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8" fill="#D90429" stroke="#8C0019"/></svg><span style="font-size:13px;font-weight:700;color:#00035A">1st medal</span></div>
+              <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:#F2F3F8"><svg width="34" height="34" viewBox="0 0 24 24" fill="#C9CEDB" stroke="#6B7186" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8" fill="#D90429" stroke="#8C0019"/></svg><span style="font-size:13px;font-weight:700;color:#00035A">2nd medal</span></div>
+              <div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:14px;background:#F2F3F8"><svg width="34" height="34" viewBox="0 0 24 24" fill="#C07A3A" stroke="#6B3E14" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8" fill="#D90429" stroke="#8C0019"/></svg><span style="font-size:13px;font-weight:700;color:#00035A">3rd medal</span></div>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+    <p style="font-size:14px;color:#4A4A68;line-height:1.6">Under 14 and 35 and above show "Kids Javelin" as given by the organisers; no javelin weight has been announced for those groups.</p>
+  </div>
+</section>
+
+<!-- Prizes -->
+<section id="prizes" style="background:#00035A;color:#fff">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-direction:column;gap:36px">
+    <h2 class="df" style="font-size:clamp(40px,5.5vw,64px)">Prizes</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end">
+      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px">
+        <p style="font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82)">Every cash category pays</p>
+        <div style="display:flex;align-items:flex-end;gap:12px">
+          <sc-for list="{{ podium }}" as="b" hint-placeholder-count="3"><div style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px"><span class="df" style="font-size:34px;color:#fff">{{ b.val }}</span><div class="df" style="width:100%;height:{{ b.h }}px;background:{{ b.bg }};color:#1B1B3A;border-radius:14px 14px 0 0;display:flex;justify-content:center;padding-top:14px;font-size:44px;box-sizing:border-box">{{ b.place }}</div></div></sc-for>
+        </div>
+      </div>
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:24px;background:linear-gradient(135deg,#2A1A78 0%,#3B2AA0 100%)">
+        <span style="font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.86)">Total cash prize pool</span>
+        <span class="df" style="font-size:80px;color:#F2B705;font-variant-numeric:tabular-nums">{{ poolText }}</span>
+        <span style="font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)">{{ poolMath }}</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:32px">
+      <div style="flex:1.4 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h3 class="df" style="font-size:30px">Cash prize categories</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ cashList }}" as="x" hint-placeholder-count="8"><span style="padding:9px 14px;border-radius:35px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);font-size:14px;font-weight:600">{{ x.t }}</span></sc-for>
+        </div>
+      </div>
+      <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <h3 class="df" style="font-size:30px">Medal categories</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ medalList }}" as="x" hint-placeholder-count="4"><span style="padding:9px 14px;border-radius:35px;background:rgba(242,183,5,.18);border:1px solid rgba(242,183,5,.6);font-size:14px;font-weight:600">{{ x.t }}</span></sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Register -->
+<section id="register" style="background:#F2F3F8">
+  <div style="max-width:1180px;margin:0 auto;padding:72px 20px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:18px">
+      <h2 class="df" style="font-size:clamp(40px,5.5vw,64px);color:#00035A">Register</h2>
+      <p style="font-size:17px;line-height:1.6;color:#2F2F50">Fill in the form, then send it to the organisers on WhatsApp or by email.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:20px;background:#fff;border:1px solid #E3E4EF">
+        <span style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4A4A68">Entry fee</span>
+        <span class="df" style="font-size:64px;color:#D90429">Only ₹100</span>
+        <span style="font-size:14px;line-height:1.5;color:#4A4A68">Payment details: [to be announced by the organisers].</span>
+      </div>
+    </div>
+    <form onSubmit="{{ submit }}" style="flex:2 1 460px;min-width:0;background:#fff;border-radius:24px;padding:28px;border:1px solid #E3E4EF;display:flex;flex-direction:column;gap:20px;box-shadow:0 14px 36px rgba(0,3,90,.08)">
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-name" style="font-size:14px;font-weight:700">Participant name</label>
+          <input id="f-name" type="text" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+          <sc-if value="{{ err.name }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.name }}</span></sc-if>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-dob" style="font-size:14px;font-weight:700">Date of birth</label>
+          <input id="f-dob" type="date" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+          <sc-if value="{{ err.dob }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.dob }}</span></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <span id="f-gender-l" style="font-size:14px;font-weight:700">Gender</span>
+        <div role="group" aria-labelledby="f-gender-l" style="display:flex;gap:10px">
+          <button type="button" onClick="{{ setBoy }}" aria-pressed="{{ boyPressed }}" style="min-height:48px;padding:0 28px;border-radius:12px;border:2px solid #00035A;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:{{ boyBg }};color:{{ boyFg }}">Boy</button>
+          <button type="button" onClick="{{ setGirl }}" aria-pressed="{{ girlPressed }}" style="min-height:48px;padding:0 28px;border-radius:12px;border:2px solid #00035A;font-family:inherit;font-weight:700;font-size:16px;cursor:pointer;background:{{ girlBg }};color:{{ girlFg }}">Girl</button>
+        </div>
+        <sc-if value="{{ err.gender }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.gender }}</span></sc-if>
+      </div>
+      <fieldset style="border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:8px">
+        <legend style="font-size:14px;font-weight:700;padding:0;margin-bottom:8px">Category</legend>
+        <sc-if value="{{ noGender }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:#4A4A68">Choose boy or girl to see the categories.</p></sc-if>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <sc-for list="{{ catChoices }}" as="o" hint-placeholder-count="3"><label style="flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;border:2px solid {{ o.bd }};background:{{ o.bg }}"><input type="radio" name="f-cat" value="{{ o.id }}" checked="{{ o.on }}" onChange="{{ o.pick }}" style="width:20px;height:20px;accent-color:#00035A;flex:none"><span>{{ o.label }}</span></label></sc-for>
+        </div>
+        <sc-if value="{{ err.cat }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.cat }}</span></sc-if>
+      </fieldset>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-club" style="font-size:14px;font-weight:700">School, club or city</label>
+          <input id="f-club" type="text" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+        </div>
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-guardian" style="font-size:14px;font-weight:700">Parent or guardian name (under 18)</label>
+          <input id="f-guardian" type="text" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+          <sc-if value="{{ err.guardian }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.guardian }}</span></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-mobile" style="font-size:14px;font-weight:700">Mobile number</label>
+          <input id="f-mobile" type="tel" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+          <sc-if value="{{ err.mobile }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.mobile }}</span></sc-if>
+        </div>
+        <div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:6px">
+          <label for="f-email" style="font-size:14px;font-weight:700">Email (optional)</label>
+          <input id="f-email" type="text" style="height:50px;border-radius:12px;border:1.5px solid #7D84A3;padding:0 14px;font-size:16px;font-family:inherit;color:#1B1B3A;width:100%;box-sizing:border-box">
+          <sc-if value="{{ err.email }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.email }}</span></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label for="f-consent" style="display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.5;cursor:pointer"><input id="f-consent" type="checkbox" style="width:22px;height:22px;accent-color:#00035A;flex:none;margin-top:1px"><span>I confirm these details are correct and I will pay the ₹100 entry fee as the organisers instruct.</span></label>
+        <sc-if value="{{ err.consent }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;font-weight:600;color:#B3001F">{{ err.consent }}</span></sc-if>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px">
+        <button type="submit" class="cta" style="background:{{accent}}">Prepare my registration</button>
+        <span style="font-size:14px;color:#4A4A68">Entry fee: only ₹100</span>
+      </div>
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+        <div role="status" style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:16px;background:#EAF7EF;border:1.5px solid #1C7A45">
+          <p style="font-size:17px;font-weight:700;color:#0F5A32">Your registration is ready. Send it to the organisers.</p>
+          <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.6;color:#1B1B3A;background:#fff;border-radius:12px;padding:14px;border:1px solid #BFE3CF">{{ msg }}</pre>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a href="{{ waLink }}" class="cta" style="background:#0F7A3F">Send on WhatsApp</a>
+            <a href="{{ mailLink }}" class="cta" style="background:#00035A">Send by email</a>
+            <button type="button" onClick="{{ copyMsg }}" class="cta" style="background:#fff;color:#00035A;border:2px solid #00035A">{{ copyLabel }}</button>
+          </div>
+          <p style="font-size:13px;color:#2F2F50;line-height:1.5">Nothing has been sent yet. If the email link does not open, send the message to rajprithvi6391@gmail.com.</p>
+        </div>
+      </sc-if>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" style="background:linear-gradient(160deg,#00035A 0%,#2A1A78 100%);color:#fff">
+  <div style="height:5px;background:linear-gradient(90deg,#12B5CB,#7B6CFF,#D90429,#F2B705)"></div>
+  <div style="max-width:1180px;margin:0 auto;padding:64px 20px 40px;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <h2 class="df" style="font-size:clamp(48px,8vw,96px)">Throw far.<br><span style="color:#F2B705">Aim high.</span></h2>
+      <a href="#register" class="cta" style="background:{{accent}};min-height:56px;padding:0 36px;font-size:18px">Register now</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:32px;padding-top:32px;border-top:1px solid rgba(255,255,255,.25)">
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <h3 class="df" style="font-size:26px;color:#F2B705">Contact</h3>
+        <a href="tel:+918660140252" style="display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;text-decoration:none;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+91 86601 40252</a>
+        <a href="tel:+918660117658" style="display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;text-decoration:none;min-height:44px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+91 86601 17658</a>
+        <a href="mailto:rajprithvi6391@gmail.com" style="display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;text-decoration:none;min-height:44px;word-break:break-all"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>rajprithvi6391@gmail.com</a>
+      </div>
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <h3 class="df" style="font-size:26px;color:#F2B705">Venue</h3>
+        <p style="font-size:17px;line-height:1.55;font-weight:600">Sirsi Marikamba Stadium<br>Sirsi, Uttara Kannada, Karnataka</p>
+        <p style="font-size:17px;font-weight:600">{{ dateLong }}</p>
+      </div>
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px">
+        <h3 class="df" style="font-size:26px;color:#F2B705">Champion</h3>
+        <p style="font-size:17px;font-weight:600">Kashinath Naik<br>2010 Commonwealth Games bronze medallist</p>
+        <p class="kn" lang="kn" style="font-size:16px;line-height:1.6;color:rgba(255,255,255,.92)">ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ – ನಗದು ಬಹುಮಾನದ ಜಾವೆಲಿನ್ ಸ್ಪರ್ಧೆ</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/918660140252" aria-label="Chat with the organisers on WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#0F7A3F;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.28);text-decoration:none">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.3-1.3-1.8-1-.8.7c-.8-.4-1.5-1.1-1.9-1.9l.7-.8-1-1.8z" fill="currentColor" stroke="none"/></svg>
+</a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#D90429","options":["#D90429","#E8590C","#0F7A3F","#2A1A78"]},"$preview":{"width":1280,"height":6600}}'>
+class Component extends DCLogic {
+  state = { tab: 'boys', gender: '', cat: '', menu: false, now: Date.now(), errors: {}, done: null, copied: false };
+
+  componentDidMount() {
+    this._t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this._t);
+  }
+
+  data() {
+    const mk = (g, id, badge, age, event, kind) => ({ g, id: g[0] + '-' + id, badge, age, event, kind });
+    return [
+      mk('boys', 'u10', 'U10', 'Under 10', 'Ball Throw', 'medal'),
+      mk('boys', 'u14', 'U14', 'Under 14', 'Kids Javelin', 'cash'),
+      mk('boys', 'u16', 'U16', 'Under 16', '600 gm Javelin', 'cash'),
+      mk('boys', 'u18', 'U18', 'Under 18', '700 gm Javelin', 'cash'),
+      mk('boys', '18p', '18+', '18 and above', '800 gm Javelin', 'cash'),
+      mk('boys', '35p', '35+', '35 and above', 'Kids Javelin', 'medal'),
+      mk('girls', 'u10', 'U10', 'Under 10', 'Ball Throw', 'medal'),
+      mk('girls', 'u14', 'U14', 'Under 14', 'Kids Javelin', 'cash'),
+      mk('girls', 'u16', 'U16', 'Under 16', '500 gm Javelin', 'cash'),
+      mk('girls', 'u18', 'U18', 'Under 18', '600 gm Javelin', 'cash'),
+      mk('girls', '18p', '18+', '18 and above', '600 gm Javelin', 'cash'),
+      mk('girls', '35p', '35+', '35 and above', 'Kids Javelin', 'medal')
+    ];
+  }
+
+  renderVals() {
+    const s = this.state || {};
+    const accent = this.props.accent ?? '#D90429';
+    const fmt = (n) => '₹' + n.toLocaleString('en-IN');
+    const PR = [3000, 2000, 1000];
+    const all = this.data();
+    const cashAll = all.filter((c) => c.kind === 'cash');
+    const medalAll = all.filter((c) => c.kind === 'medal');
+    const pool = cashAll.length * PR.reduce((a, b) => a + b, 0);
+    const tab = s.tab || 'boys';
+    const glabel = (g) => (g === 'boys' ? 'Boys' : 'Girls');
+
+    // Event date, in India time
+    const target = Date.parse('2026-12-27T00:00:00+05:30');
+    const dayName = new Date(target).toLocaleDateString('en-IN', { weekday: 'long', timeZone: 'Asia/Kolkata' });
+    const dateLine = '27 December 2026';
+    const dateLong = dayName + ', 27 December 2026';
+    const diff = Math.max(0, target - (s.now || Date.now()));
+    const p2 = (n) => String(n).padStart(2, '0');
+    const cdUnits = [
+      { v: p2(Math.floor(diff / 864e5)), l: 'Days' },
+      { v: p2(Math.floor((diff % 864e5) / 36e5)), l: 'Hours' },
+      { v: p2(Math.floor((diff % 36e5) / 6e4)), l: 'Min' },
+      { v: p2(Math.floor((diff % 6e4) / 1e3)), l: 'Sec' }
+    ];
+    const cdLabel = diff > 0 ? 'Starts in' : ((s.now || Date.now()) > target + 864e5 ? 'The event has ended' : 'It is event day');
+
+    const tickerBase = ['STATE LEVEL JAVELIN CHAMPIONSHIP', '27 DECEMBER 2026', 'SIRSI MARIKAMBA STADIUM', 'FIRST TIME IN KARNATAKA', 'CASH PRIZES', 'BOYS AND GIRLS', 'ENTRY ONLY ₹100'];
+    const ticker = tickerBase.concat(tickerBase).map((t) => ({ text: t }));
+
+    const stats = [
+      { v: String(all.length), l: 'Categories for boys and girls' },
+      { v: fmt(pool), l: 'Total cash prize pool' },
+      { v: '1st', l: 'Cash-prize javelin competition in Karnataka' },
+      { v: '₹100', l: 'Entry fee' }
+    ];
+
+    const tabCats = all.filter((c) => c.g === tab).map((c) => ({
+      ...c,
+      isCash: c.kind === 'cash',
+      isMedal: c.kind === 'medal',
+      tag: c.kind === 'cash' ? 'Cash prize' : 'Medals',
+      gl: glabel(c.g),
+      p1: fmt(PR[0]), p2: fmt(PR[1]), p3: fmt(PR[2])
+    }));
+
+    const podium = [
+      { place: '2nd', val: fmt(PR[1]), h: 120, bg: '#C9CEDB' },
+      { place: '1st', val: fmt(PR[0]), h: 170, bg: '#F2B705' },
+      { place: '3rd', val: fmt(PR[2]), h: 90, bg: '#D9904A' }
+    ];
+    const label = (c) => glabel(c.g) + ' ' + c.badge + ' ' + c.event;
+    const cashList = cashAll.map((c) => ({ t: label(c) }));
+    const medalList = medalAll.map((c) => ({ t: label(c) }));
+    const perCat = PR.reduce((a, b) => a + b, 0);
+    const poolMath = cashAll.length + ' cash categories × ' + fmt(perCat) + ' = ' + fmt(pool);
+    const ladder = fmt(PR[0]) + ', ' + fmt(PR[1]) + ' and ' + fmt(PR[2]);
+
+    // Form
+    const gender = s.gender || '';
+    const choices = all.filter((c) => c.g === gender).map((c) => {
+      const on = s.cat === c.id;
+      return {
+        id: c.id, label: c.badge + ' · ' + c.event, on,
+        bd: on ? '#00035A' : '#C9CCDD', bg: on ? '#E8E9F7' : '#fff',
+        pick: () => this.setState({ cat: c.id })
+      };
+    });
+    const e = s.errors || {};
+    const err = { name: e.name || '', dob: e.dob || '', gender: e.gender || '', cat: e.cat || '', guardian: e.guardian || '', mobile: e.mobile || '', email: e.email || '', consent: e.consent || '' };
+    const done = s.done;
+
+    const submit = (ev) => {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const val = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+      const name = val('f-name'), dob = val('f-dob'), club = val('f-club'), guardian = val('f-guardian'), email = val('f-email');
+      let mobile = val('f-mobile').replace(/[^\d]/g, '');
+      if (mobile.length > 10) mobile = mobile.slice(-10);
+      const consentEl = document.getElementById('f-consent');
+      const er = {};
+      if (name.length < 2) er.name = 'Enter the participant name.';
+      if (!dob) er.dob = 'Enter the date of birth.';
+      if (!this.state.gender) er.gender = 'Choose boy or girl.';
+      if (!this.state.cat) er.cat = 'Choose a category.';
+      if (!/^[6-9]\d{9}$/.test(mobile)) er.mobile = 'Enter a 10-digit mobile number.';
+      if (email && !/^\S+@\S+\.\S+$/.test(email)) er.email = 'Enter a valid email or leave it empty.';
+      if (!(consentEl && consentEl.checked)) er.consent = 'Tick the box to confirm.';
+      if (dob) {
+        const b = new Date(dob + 'T00:00:00');
+        const ev26 = new Date('2026-12-27T00:00:00');
+        let age = ev26.getFullYear() - b.getFullYear();
+        if (ev26.getMonth() < b.getMonth() || (ev26.getMonth() === b.getMonth() && ev26.getDate() < b.getDate())) age -= 1;
+        if (age < 18 && !guardian) er.guardian = 'Enter a parent or guardian name for under 18.';
+      }
+      if (Object.keys(er).length) { this.setState({ errors: er, done: null }); return; }
+      const c = this.data().find((x) => x.id === this.state.cat);
+      const lines = [
+        'Registration: State Level Javelin Championship, Sirsi, 27 December 2026',
+        'Name: ' + name,
+        'Gender: ' + (this.state.gender === 'boys' ? 'Boy' : 'Girl'),
+        'Date of birth: ' + dob,
+        'Category: ' + c.age + ', ' + c.event,
+        'School, club or city: ' + (club || '-'),
+        'Parent or guardian: ' + (guardian || '-'),
+        'Mobile: ' + mobile,
+        'Email: ' + (email || '-'),
+        'Entry fee: ₹100'
+      ];
+      const msg = lines.join('\n');
+      this.setState({
+        errors: {}, copied: false,
+        done: {
+          msg,
+          waLink: 'https://wa.me/918660140252?text=' + encodeURIComponent(msg),
+          mailLink: 'mailto:rajprithvi6391@gmail.com?subject=' + encodeURIComponent('Registration: State Level Javelin Championship, Sirsi') + '&body=' + encodeURIComponent(msg)
+        }
+      });
+    };
+
+    const copyMsg = () => {
+      const d = this.state.done;
+      if (!d) return;
+      try {
+        navigator.clipboard.writeText(d.msg).then(() => this.setState({ copied: true }), () => {});
+      } catch (x) {}
+    };
+
+    const on = (t, v) => (t === v);
+    return {
+      accent, ticker, dateLine, dateLong, cdUnits, cdLabel, stats, tabCats, podium,
+      cashList, medalList, poolMath, ladder,
+      cashCount: String(cashAll.length), poolText: fmt(pool),
+      menuOpen: !!s.menu, menuExpanded: s.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      pickBoys: () => this.setState({ tab: 'boys' }),
+      pickGirls: () => this.setState({ tab: 'girls' }),
+      boysPressed: on(tab, 'boys') ? 'true' : 'false', girlsPressed: on(tab, 'girls') ? 'true' : 'false',
+      boysBg: on(tab, 'boys') ? '#00035A' : '#fff', boysFg: on(tab, 'boys') ? '#fff' : '#00035A',
+      girlsBg: on(tab, 'girls') ? '#00035A' : '#fff', girlsFg: on(tab, 'girls') ? '#fff' : '#00035A',
+      setBoy: () => this.setState({ gender: 'boys', cat: '' }),
+      setGirl: () => this.setState({ gender: 'girls', cat: '' }),
+      boyPressed: on(gender, 'boys') ? 'true' : 'false', girlPressed: on(gender, 'girls') ? 'true' : 'false',
+      boyBg: on(gender, 'boys') ? '#00035A' : '#fff', boyFg: on(gender, 'boys') ? '#fff' : '#00035A',
+      girlBg: on(gender, 'girls') ? '#00035A' : '#fff', girlFg: on(gender, 'girls') ? '#fff' : '#00035A',
+      noGender: !gender, catChoices: choices, err, submit, copyMsg,
+      isDone: !!done, msg: done ? done.msg : '', waLink: done ? done.waLink : '#', mailLink: done ? done.mailLink : '#',
+      copyLabel: s.copied ? 'Copied' : 'Copy message'
+    };
+  }
+}
+</script>
+</body>
+</html>
