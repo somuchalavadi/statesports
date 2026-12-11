@@ -31,10 +31,12 @@ export const event = {
   district: "Uttara Kannada",
   state: "Karnataka",
   entryFee: 100,
+  showPrizeAmounts: false,
+  prizeMessage: "Prize money will be given to the winners.",
   email: "rajprithvi6391@gmail.com",
   phones: ["+91 86601 40252", "+91 86601 17658"],
   claim: "First time in Karnataka's history",
-  description: "A state level javelin throw competition with cash prizes, for boys and girls from under 10 to 35 and above.",
+  description: "A state level javelin throw competition for boys and girls from under 10 to 35 and above.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || null, // TODO: production origin
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || null, // Optional
   payment: pending,
@@ -62,7 +64,7 @@ export const event = {
 export const copy = {
   kn: {
     // needs native-speaker review
-    eventLine: "ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ – ನಗದು ಬಹುಮಾನದ ಜಾವೆಲಿನ್ ಸ್ಪರ್ಧೆ",
+    eventLine: "ಕರ್ನಾಟಕದ ಇತಿಹಾಸದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ – ಜಾವೆಲಿನ್ ಸ್ಪರ್ಧೆ",
   },
 };
 
@@ -74,7 +76,8 @@ export const cashCategories = allCategories.filter((category) => category.cash);
 export const medalCategories = allCategories.filter((category) => !category.cash);
 export const cashPool = cashCategories.reduce((total, category) => total + (category.cash?.reduce((sum, value) => sum + value, 0) ?? 0), 0);
 export const podiumPrizes = cashPrizes;
-export const money = (value: number) => `₹${value.toLocaleString("en-IN")}`;
+const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+export const money = (value: number) => rupees.format(value);
 export const placeYear = `${event.city} ${event.day.slice(0, 4)}`;
 export const shortName = `${event.name}, ${event.city}`;
 export const venue = [event.stadium, event.city, event.district, event.state].join(", ");

@@ -35,6 +35,7 @@ function Hero() {
           <p>{event.description}</p>
           <p lang="kn" className="kn">{copy.kn.eventLine}</p>
           <div className="chips"><span><CalendarDays />{eventDate}</span><span><MapPin />{event.stadium}</span></div>
+          <p className="hero-prize">{event.prizeMessage}</p>
           <div className="hero-actions"><a href="#register" className="cta red">{registerLabel}</a><a href="#categories" className="cta outline">View categories</a></div>
           <Countdown />
         </div>

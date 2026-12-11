@@ -23,7 +23,7 @@ Serve `out/` over HTTP to preview the production export. The raw `design-referen
 
 ## Edit event details
 
-Use `src/config/event.ts` for the event name, date, location, contacts, registration fee, categories, prizes and champion text. Category counts and the prize pool update from the category data. The date supplies an all-day calendar entry. The countdown uses midnight in India as specified in the brief. The Kannada line is in `copy.kn` and needs native-speaker review.
+Use `src/config/event.ts` for the event name, date, location, contacts, registration fee, categories, prizes and champion text. The `showPrizeAmounts` flag controls whether the site displays the configured prize amounts. The date supplies an all-day calendar entry. The countdown uses midnight in India as specified in the brief. The Kannada line is in `copy.kn` and needs native-speaker review.
 
 ## Replace photos and logo
 

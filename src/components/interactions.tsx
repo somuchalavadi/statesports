@@ -99,9 +99,9 @@ export function StatStrip() {
   }, [reducedMotion]);
   const stats = [
     [String(allCategories.length), String(Math.round(allCategories.length * progress)), "Categories"],
-    [money(cashPool), money(Math.round(cashPool * progress)), "Total cash pool"],
+    ...(event.showPrizeAmounts ? [[money(cashPool), money(Math.round(cashPool * progress)), "Total cash pool"]] : []),
     ["1st", "1st", "Cash-prize javelin event in Karnataka"],
-    [money(event.entryFee), money(Math.round(event.entryFee * progress)), "Entry fee"],
+    [money(event.entryFee), money(event.entryFee), "Entry fee"],
   ];
   return <section ref={strip} aria-label="Event at a glance"><div className="wrap stats">
     {stats.map(([value, animated, label]) => <div key={label}><strong><span className="sr-only">{value}</span><span aria-hidden="true">{animated}</span></strong><span>{label}</span></div>)}
@@ -109,11 +109,12 @@ export function StatStrip() {
 }
 
 export function CategoryCard({ category }: { category: Category }) {
+  const amounts = event.showPrizeAmounts ? category.cash : undefined;
   return <article className="card category">
     <div className="category-labels"><span className="age">{category.age}</span><span>{category.cash ? "Cash prize" : "Medals"}</span></div>
     <h3>{category.title}</h3>
     <ol className="prize-tiles">{places.map((place, index) => <li key={place}>
-      <strong>{category.cash ? money(category.cash[index]) : <Medal aria-label="Medal" />}</strong><span>{place}</span>
+      <strong>{amounts ? money(amounts[index]) : <Medal aria-label="Medal" />}</strong><span>{place}</span>
     </li>)}</ol>
     <a className="cta category-cta" href="#register" onClick={() => window.dispatchEvent(new CustomEvent<Category>("category-selected", { detail: category }))}>Register for this category</a>
   </article>;
