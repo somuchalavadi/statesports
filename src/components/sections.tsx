@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CalendarDays, MapPin, Medal, Target, Trophy, UsersRound } from "lucide-react";
 import { allCategories, cashCategories, cashPool, copy, event, eventDate, mapsLink, medalCategories, money, phoneHref, podiumPrizes, venue, weekday, type Photo } from "../config/event";
 import { EventActions, FloatingWhatsApp } from "./interactions";
+import { DocumentsNotice } from "./documents-notice";
 import { PhotoGallery } from "./photo-gallery";
 import { RegisterLink } from "./register-link";
 
@@ -81,6 +82,7 @@ export function WhenWhere() {
         <p>{event.city}, {event.district}, {event.state}</p><a href={mapsLink} className="cta outline">Open in Google Maps</a>
       </article>
     </div>
+    <DocumentsNotice title="What to bring" />
   </div></section>;
 }
 

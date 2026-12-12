@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { CalendarPlus, Medal, Menu, MessageCircle, Phone, Share2, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import { allCategories, cashPool, dateTarget, event, genders, money, phoneHref, registerLabel, shortName, venue, whatsapp, type Category, type Gender } from "../config/event";
+import { ageRules, allCategories, cashPool, dateTarget, event, genders, money, phoneHref, registerLabel, shortName, venue, whatsapp, type Category, type Gender } from "../config/event";
+import { DocumentsNotice } from "./documents-notice";
 import { RegisterLink } from "./register-link";
 
 const navigation = [
@@ -113,7 +114,7 @@ export function CategoryCard({ category }: { category: Category }) {
   const amounts = event.showPrizeAmounts ? category.cash : undefined;
   return <article className="card category">
     <div className="category-labels"><span className="age">{category.age}</span><span>{category.cash ? "Cash prize" : "Medals"}</span></div>
-    <h3>{category.title}</h3>
+    <div><h3>{category.title}</h3><p className="category-age-rule">{category.ageRuleText}</p></div>
     <ol className="prize-tiles">{places.map((place, index) => <li key={place}>
       <strong>{amounts ? money(amounts[index]) : <Medal aria-label="Medal" />}</strong><span>{place}</span>
     </li>)}</ol>
@@ -135,6 +136,13 @@ export function Categories() {
   }
   return <section id="categories" className="section"><div className="wrap">
     <h2>Categories</h2>
+    <section className="card age-rules" aria-labelledby="age-rules-heading">
+      <h3 id="age-rules-heading">Age rules</h3>
+      <dl>{ageRules.map(({ id, age, ageRuleText }) => <div key={id}>
+        <dt>{age}</dt><dd>{ageRuleText}</dd>
+      </div>)}</dl>
+    </section>
+    <DocumentsNotice />
     <div className="segments" aria-label="Category division" role="group">{genders.map((choice) =>
       <button type="button" key={choice} aria-pressed={gender === choice} onClick={() => setGender(choice)}>{choice}</button>)}</div>
     <LazyMotion features={domAnimation} strict>
@@ -180,15 +188,20 @@ export function EventActions() {
 }
 
 export function MobileActionBar() {
-  const [nearRegistration, setNearRegistration] = useState(false);
+  const [hideBar, setHideBar] = useState(false);
   useEffect(() => {
-    const section = document.getElementById("register");
-    if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setNearRegistration(entry.isIntersecting));
-    observer.observe(section);
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setHideBar(visible.size > 0);
+    });
+    document.querySelectorAll("#register, .documents-notice").forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
-  return <aside className="mobile-bar" aria-label="Quick actions" hidden={nearRegistration}>
+  return <aside className="mobile-bar" aria-label="Quick actions" hidden={hideBar}>
     <RegisterLink className="red">{registerLabel}</RegisterLink><ContactButtons />
   </aside>;
 }
