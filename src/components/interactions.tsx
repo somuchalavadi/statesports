@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { CalendarPlus, Medal, Menu, MessageCircle, Phone, Share2, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
 import { allCategories, cashPool, dateTarget, event, genders, money, phoneHref, registerLabel, shortName, venue, whatsapp, type Category, type Gender } from "../config/event";
+import { RegisterLink } from "./register-link";
 
 const navigation = [
   ["About", "about"], ["Champion", "champion"], ["Categories", "categories"],
@@ -11,7 +12,7 @@ const navigation = [
 ];
 const places = ["1st", "2nd", "3rd"];
 
-function ContactButtons() {
+export function ContactButtons() {
   return <>
     <a className="icon-button" href={phoneHref(event.phones[0])} aria-label="Call"><Phone aria-hidden="true" /></a>
     <a className="icon-button chat" href={whatsapp} aria-label="WhatsApp"><MessageCircle aria-hidden="true" /></a>
@@ -38,7 +39,7 @@ export function MobileDrawer({ onClose }: { onClose: () => void }) {
     <div className="drawer-content">
       <button type="button" className="icon-button drawer-close" onClick={onClose} aria-label="Close menu" autoFocus><X /></button>
       <nav aria-label="Mobile navigation">{navigation.map(([label, id]) => <a href={`#${id}`} onClick={onClose} key={id}>{label}</a>)}</nav>
-      <div className="drawer-actions"><a href="#register" className="cta red" onClick={onClose}>{registerLabel}</a><ContactButtons /></div>
+      <div className="drawer-actions"><RegisterLink className="red" onClick={onClose}>{registerLabel}</RegisterLink><ContactButtons /></div>
     </div>
   </dialog>;
 }
@@ -56,7 +57,7 @@ export function Header() {
       <span>{shortName}</span>
     </a>
     <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav>
-    <a href="#register" className="cta red header-cta">Register now</a>
+    <RegisterLink className="red header-cta">Register now</RegisterLink>
     <button type="button" className="icon-button hamburger" ref={trigger} onClick={() => setOpen(true)} aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? "mobile-menu" : undefined}><Menu /></button>
     {open && <MobileDrawer onClose={close} />}
   </div></header>;
@@ -116,7 +117,7 @@ export function CategoryCard({ category }: { category: Category }) {
     <ol className="prize-tiles">{places.map((place, index) => <li key={place}>
       <strong>{amounts ? money(amounts[index]) : <Medal aria-label="Medal" />}</strong><span>{place}</span>
     </li>)}</ol>
-    <a className="cta category-cta" href="#register" onClick={() => window.dispatchEvent(new CustomEvent<Category>("category-selected", { detail: category }))}>Register for this category</a>
+    <RegisterLink className="category-cta">Register for this category</RegisterLink>
   </article>;
 }
 
@@ -179,16 +180,16 @@ export function EventActions() {
 }
 
 export function MobileActionBar() {
-  const [nearForm, setNearForm] = useState(false);
+  const [nearRegistration, setNearRegistration] = useState(false);
   useEffect(() => {
     const section = document.getElementById("register");
     if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setNearForm(entry.isIntersecting));
+    const observer = new IntersectionObserver(([entry]) => setNearRegistration(entry.isIntersecting));
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
-  return <aside className="mobile-bar" aria-label="Quick actions" hidden={nearForm}>
-    <a className="cta red" href="#register">{registerLabel}</a><ContactButtons />
+  return <aside className="mobile-bar" aria-label="Quick actions" hidden={nearRegistration}>
+    <RegisterLink className="red">{registerLabel}</RegisterLink><ContactButtons />
   </aside>;
 }
 

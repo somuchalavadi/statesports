@@ -38,8 +38,7 @@ export const event = {
   claim: "First time in Karnataka's history",
   description: "A state level javelin throw competition for boys and girls from under 10 to 35 and above.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || null, // TODO: production origin
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || null, // Optional
-  payment: pending,
+  registrationFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScpPQ5_MOIAyySL5vRyWrt3A48I-7jugbVDsjv0srFbSkso9g/viewform",
   reportingTime: pending,
   schedule: pending,
   rules: pending,

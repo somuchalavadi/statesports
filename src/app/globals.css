@@ -47,7 +47,6 @@ p + p { margin-top: 12px; }
   border: 1px solid transparent; border-radius: 35px; padding: 8px 19px; text-decoration: none;
   font-size: 1rem; line-height: 1.2; font-weight: 700; text-align: center; transition: background-color .18s, transform .18s;
 }
-.cta:disabled { cursor: wait; opacity: .72; }
 .red { background: var(--red); color: white; }
 .red:hover { background: #b3001f; }
 .outline { background: #ffffff12; color: white; border-color: #ffffff9e; }
@@ -167,28 +166,11 @@ p + p { margin-top: 12px; }
 .prize-groups { margin-top: 22px; }
 .prize-groups h3 { margin-bottom: 10px; }
 
-.registration-grid, .registration-form { display: grid; gap: 18px; align-items: start; }
-.registration-form > .cta { width: 100%; }
-.form-card { display: grid; gap: 14px; margin: 0; }
-.form-card > legend { padding: 0 6px; color: var(--indigo); font-size: 1.15rem; font-weight: 800; }
-.field { display: grid; gap: 5px; min-width: 0; }
-.field label, .sub-field > legend, .consent { font-weight: 700; }
-.field input { width: 100%; min-width: 0; min-height: 52px; border: 1px solid #7d84a3; border-radius: 12px; padding: 8px 11px; background: white; color: var(--ink); font-size: 16px; }
-.field input[type="date"] { appearance: none; }
-.sub-field { min-width: 0; padding: 0; margin: 0; border: 0; }
-.sub-field legend { margin-bottom: 6px; }
-.radio-grid { display: grid; gap: 8px; }
-.radio-grid label, .consent { display: flex; align-items: center; min-height: 52px; gap: 9px; }
-.radio-grid label { border: 1px solid #7d84a3; padding: 8px 10px; border-radius: 12px; cursor: pointer; }
-.radio-grid label:has(:checked) { background: #eeecff; border-color: var(--purple); }
-.radio-grid input, .consent input { width: 18px; height: 18px; flex: 0 0 18px; appearance: auto; accent-color: var(--purple); }
-.field input[aria-invalid="true"], .radio-grid label:has([aria-invalid="true"]) { border-color: #b3001f; }
-.field-error { color: #b3001f; font-weight: 700; font-size: .86rem; }
-.success { background: #eaf7ef; color: #0f5a32; display: grid; gap: 12px; }
-.success h3 { color: inherit; }
-.success-actions { display: grid; gap: 8px; }
-.success pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 10px 0; }
-.success summary { min-height: 48px; padding-block: 10px; cursor: pointer; }
+.registration-grid, .registration-guide { display: grid; gap: 18px; align-items: start; }
+.registration-steps { display: grid; gap: 10px; list-style: decimal; padding-inline-start: 1.5em; margin: 0; }
+.registration-steps li::marker { color: var(--indigo); font-weight: 800; }
+.registration-note { color: var(--muted); font-size: .88rem; }
+.registration-help { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-top: 1px solid var(--border); padding-top: 12px; }
 
 .footer { border-top: 5px solid transparent; background: linear-gradient(160deg, var(--indigo), var(--purple)) padding-box, linear-gradient(90deg, #12b5cb, #7b6cff, var(--red), var(--gold)) border-box; }
 .footer-grid { display: grid; gap: 20px; margin: 18px 0 24px; }
@@ -210,7 +192,7 @@ html[data-menu-open] .mobile-bar, .floating-chat { display: none; }
   .hero-prize { margin-top: 8px; padding-block: 3px; }
 }
 @media (min-width: 540px) {
-  .why-grid, .venue-grid, .category-grid, .prize-groups, .radio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why-grid, .venue-grid, .category-grid, .prize-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {

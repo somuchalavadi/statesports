@@ -1,6 +1,7 @@
 import { About, Champion, Footer, HeroCollage, Prizes, StatementBand, Ticker, WhenWhere, WhyCards } from "../components/sections";
 import { Categories, Countdown, Header, MobileActionBar, StatStrip } from "../components/interactions";
-import { RegistrationForm } from "../components/registration";
+import { Registration } from "../components/registration";
+import { RegisterLink } from "../components/register-link";
 import { CalendarDays, MapPin } from "lucide-react";
 import { copy, event, eventDate, placeYear, registerLabel } from "../config/event";
 
@@ -22,7 +23,7 @@ const schema = {
       streetAddress: event.district,
     },
   },
-  offers: { "@type": "Offer", price: event.entryFee, priceCurrency: "INR" },
+  offers: { "@type": "Offer", price: event.entryFee, priceCurrency: "INR", url: event.registrationFormUrl },
 };
 
 function Hero() {
@@ -36,7 +37,7 @@ function Hero() {
           <p lang="kn" className="kn">{copy.kn.eventLine}</p>
           <div className="chips"><span><CalendarDays />{eventDate}</span><span><MapPin />{event.stadium}</span></div>
           <p className="hero-prize">{event.prizeMessage}</p>
-          <div className="hero-actions"><a href="#register" className="cta red">{registerLabel}</a><a href="#categories" className="cta outline">View categories</a></div>
+          <div className="hero-actions"><RegisterLink className="red">{registerLabel}</RegisterLink><a href="#categories" className="cta outline">View categories</a></div>
           <Countdown />
         </div>
         <HeroCollage />
@@ -62,7 +63,7 @@ export default function Page() {
         <WhyCards />
         <Categories />
         <Prizes />
-        <RegistrationForm />
+        <Registration />
       </main>
       <Footer />
       <MobileActionBar />

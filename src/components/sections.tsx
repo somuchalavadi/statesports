@@ -3,6 +3,7 @@ import { CalendarDays, MapPin, Medal, Target, Trophy, UsersRound } from "lucide-
 import { allCategories, cashCategories, cashPool, copy, event, eventDate, mapsLink, medalCategories, money, phoneHref, podiumPrizes, venue, weekday, type Photo } from "../config/event";
 import { EventActions, FloatingWhatsApp } from "./interactions";
 import { PhotoGallery } from "./photo-gallery";
+import { RegisterLink } from "./register-link";
 
 export function Ticker() {
   const items = [event.name, eventDate, event.stadium, "First time in Karnataka", "Boys and girls", `Entry only ${money(event.entryFee)}`];
@@ -59,7 +60,7 @@ export function Champion() {
     <h2>Meet the champion</h2><p className="champion-name">{event.champion.name}</p>
     <p><strong>{event.champion.subtitle}</strong></p><p>{event.champion.bio}</p>
     <ul className="chips light-chips">{event.champion.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
-    <a className="cta red" href="#register">Register for the championship</a>
+    <RegisterLink className="red">Register for the championship</RegisterLink>
   </div></section>;
 }
 

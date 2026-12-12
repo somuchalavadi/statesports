@@ -40,9 +40,7 @@ Replace `public/mark.svg` to change the site mark and favicon. Keep `id="mark"` 
 
 ## Configure registration
 
-Set `NEXT_PUBLIC_FORM_ENDPOINT` only if the event team has a public HTTPS endpoint that accepts cross-origin JSON POSTs. The site uses an eight-second timeout and leaves WhatsApp, email and copy options available if the request fails. Never put a secret in a public environment variable.
-
-The form prepares a registration message. Participants can then send it on WhatsApp or by email, or copy it. The form stores a draft on the current device and requires a parent or guardian name when the participant is under 18 on event day. The brief did not specify category eligibility cut-offs, so the form leaves eligibility confirmation to the event team.
+Set `event.registrationFormUrl` in `src/config/event.ts`. The Google Form handles participant details, QR-code payment instructions and payment screenshot uploads.
 
 ## Deploy
 
@@ -55,5 +53,5 @@ The form prepares a registration message. Participants can then send it on Whats
 - Confirm the reporting time, schedule, competition rules and payment method.
 - Confirm whether the supplied 35-and-above event label, **Kids Javelin**, is correct. It appears as supplied.
 - Confirm photo credits and usage rights.
-- Set the production origin. Set a form endpoint if the event team wants online submission in addition to WhatsApp and email.
+- Set the production origin.
 - Have a native Kannada speaker review the supplied line.
