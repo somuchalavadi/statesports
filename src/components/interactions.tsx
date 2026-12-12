@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type TouchEvent } from "react";
-import { CalendarPlus, Medal, Menu, MessageCircle, Phone, Share2, X } from "lucide-react";
+import { CalendarPlus, Menu, MessageCircle, Phone, Share2, Trophy, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, useReducedMotion } from "framer-motion";
-import { ageRules, allCategories, cashPool, dateTarget, event, genders, money, phoneHref, registerLabel, shortName, venue, whatsapp, type Category, type Gender } from "../config/event";
+import { ageRules, allCategories, dateTarget, event, genders, money, phoneHref, registerLabel, shortName, venue, whatsapp, type Category, type Gender } from "../config/event";
 import { DocumentsNotice } from "./documents-notice";
 import { RegisterLink } from "./register-link";
 
@@ -11,7 +11,6 @@ const navigation = [
   ["About", "about"], ["Champion", "champion"], ["Categories", "categories"],
   ["Prizes", "prizes"], ["Venue", "venue"], ["Contact", "contact"],
 ];
-const places = ["1st", "2nd", "3rd"];
 
 export function ContactButtons() {
   return <>
@@ -101,8 +100,7 @@ export function StatStrip() {
   }, [reducedMotion]);
   const stats = [
     [String(allCategories.length), String(Math.round(allCategories.length * progress)), "Categories"],
-    ...(event.showPrizeAmounts ? [[money(cashPool), money(Math.round(cashPool * progress)), "Total cash pool"]] : []),
-    ["1st", "1st", "Cash-prize javelin event in Karnataka"],
+    ["1st", "1st", "State level javelin event in Karnataka"],
     [money(event.entryFee), money(event.entryFee), "Entry fee"],
   ];
   return <section ref={strip} aria-label="Event at a glance"><div className="wrap stats">
@@ -111,13 +109,10 @@ export function StatStrip() {
 }
 
 export function CategoryCard({ category }: { category: Category }) {
-  const amounts = event.showPrizeAmounts ? category.cash : undefined;
   return <article className="card category">
-    <div className="category-labels"><span className="age">{category.age}</span><span>{category.cash ? "Cash prize" : "Medals"}</span></div>
+    <div className="category-labels"><span className="age">{category.age}</span><span>{event.prizeTag}</span></div>
     <div><h3>{category.title}</h3><p className="category-age-rule">{category.ageRuleText}</p></div>
-    <ol className="prize-tiles">{places.map((place, index) => <li key={place}>
-      <strong>{amounts ? money(amounts[index]) : <Medal aria-label="Medal" />}</strong><span>{place}</span>
-    </li>)}</ol>
+    <p className="category-prize"><Trophy aria-hidden="true" />{event.prizeCardMessage}</p>
     <RegisterLink className="category-cta">Register for this category</RegisterLink>
   </article>;
 }

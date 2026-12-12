@@ -30,7 +30,7 @@ button:active, .cta:active, .icon-button:active { transform: translateY(1px); }
 .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; min-width: 0; }
 .section { padding-block: clamp(52px, 7vw, 92px); }
 .wash { background: var(--wash); }
-h1, h2, h3, .champion-name, .stats strong, .countdown strong, .pool strong, .fee-card strong {
+h1, h2, h3, .champion-name, .stats strong, .countdown strong, .fee-card strong {
   font-family: var(--display); font-weight: 800; line-height: .96; text-transform: uppercase;
 }
 h1, h2, h3, p { margin: 0; }
@@ -111,7 +111,7 @@ p + p { margin-top: 12px; }
 .photo picture { position: absolute; inset: 0; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .throw-photo { aspect-ratio: 3 / 4; border: 4px solid #ffffff80; border-radius: 28px; box-shadow: 0 22px 48px #00002770; }
-.medal-photo { position: absolute; width: 44%; left: 1%; bottom: 1%; aspect-ratio: 1; border: 4px solid white; border-radius: 20px; box-shadow: 0 12px 30px #00002770; }
+.small-photo { position: absolute; width: 44%; left: 1%; bottom: 1%; aspect-ratio: 1; border: 4px solid white; border-radius: 20px; box-shadow: 0 12px 30px #00002770; }
 .photo-date { position: absolute; top: 13px; right: 13px; border-radius: 30px; padding: 7px 10px; background: #000332e8; color: white; font-weight: 700; font-size: .72rem; }
 .stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px 12px; padding-block: 30px; }
 .stats > div { display: grid; align-content: start; gap: 5px; border-left: 5px solid var(--gold); padding-left: 10px; }
@@ -127,7 +127,7 @@ p + p { margin-top: 12px; }
 .light-chips li { background: var(--wash); color: var(--indigo); }
 .statement { background: linear-gradient(120deg, var(--indigo), var(--purple)); text-align: center; }
 .statement h2, .footer h2 { font-size: clamp(44px, 8vw, 96px); }
-.venue-grid, .why-grid, .category-grid, .prize-grid, .prize-groups { display: grid; gap: 16px; }
+.venue-grid, .why-grid, .category-grid { display: grid; gap: 16px; }
 .venue-card { display: grid; justify-items: start; align-content: start; gap: 12px; border-radius: 24px; padding: clamp(19px, 3vw, 32px); background: linear-gradient(135deg, var(--purple), var(--indigo)); }
 .venue-card > svg { color: var(--gold); width: 31px; height: 31px; }
 .venue-card p { margin: 0; }
@@ -154,27 +154,23 @@ p + p { margin-top: 12px; }
 #categories .documents-notice, #venue .documents-notice { margin-top: 14px; }
 #categories .documents-notice { margin-bottom: 14px; }
 .age { padding: 5px 10px; border-radius: 100px; color: white; background: var(--indigo); }
-.prize-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0; margin: 0; list-style: none; }
-.prize-tiles li { border-radius: 12px; background: #fff0be; min-width: 0; display: grid; gap: 2px; justify-items: center; padding: 9px 3px; text-align: center; color: var(--ink); font-size: .78rem; }
-.prize-tiles li:nth-child(2) { background: #eef0f7; }
-.prize-tiles li:nth-child(3) { background: #f6e6d7; }
-.prize-tiles strong { font-size: .9rem; }
-.category-cta { color: var(--indigo); background: var(--wash); border-color: #d9dbee; }
+.category-prize { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; background: #fff0be; color: var(--ink); font-size: .875rem; font-weight: 700; }
+.category-cta { margin-top: auto; color: var(--indigo); background: var(--wash); border-color: #d9dbee; }
 .category-cta:hover { background: #e7e8f6; }
 .category-note { margin-top: 20px; color: var(--muted); }
 .prizes { background: var(--indigo); }
 .prize-message { color: white; font-size: 1.125rem; font-weight: 700; }
-.prize-grid { align-items: stretch; }
-.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; list-style: none; padding: 0; margin: 0; }
+.prize-summary { display: flex; align-items: flex-start; gap: clamp(16px, 4vw, 40px); }
+.prize-summary > svg { width: clamp(48px, 10vw, 96px); height: auto; color: var(--gold); }
+.prize-summary .cta { margin-top: 16px; }
+.podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; list-style: none; padding: 0; margin: 24px 0 0; }
 .podium li { border-radius: 16px 16px 6px 6px; color: var(--ink); display: grid; justify-items: center; align-content: start; gap: 4px; padding: 12px 4px; text-align: center; font-size: .79rem; }
 .podium li strong { font-family: var(--display); font-size: clamp(23px, 4vw, 43px); line-height: 1; }
 .podium-0 { min-height: 157px; background: var(--gold); }
 .podium-1 { min-height: 128px; background: var(--silver); }
 .podium-2 { min-height: 109px; background: var(--bronze); }
-.pool, .fee-card { display: grid; align-content: center; gap: 8px; padding: 22px; border-radius: 24px; background: linear-gradient(135deg, var(--purple), #3b2aa0); }
-.pool strong, .fee-card strong { color: var(--gold); font-size: clamp(55px, 9vw, 90px); }
-.prize-groups { margin-top: 22px; }
-.prize-groups h3 { margin-bottom: 10px; }
+.fee-card { display: grid; align-content: center; gap: 8px; padding: 22px; border-radius: 24px; background: linear-gradient(135deg, var(--purple), #3b2aa0); }
+.fee-card strong { color: var(--gold); font-size: clamp(55px, 9vw, 90px); }
 
 .registration-grid, .registration-guide { display: grid; gap: 18px; align-items: start; }
 .registration-steps { display: grid; gap: 10px; list-style: decimal; padding-inline-start: 1.5em; margin: 0; }
@@ -202,14 +198,14 @@ html[data-menu-open] .mobile-bar, .floating-chat { display: none; }
   .hero-prize { margin-top: 8px; padding-block: 3px; }
 }
 @media (min-width: 540px) {
-  .why-grid, .venue-grid, .category-grid, .prize-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .venue-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
   .age-rules dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-grid { grid-template-columns: 1fr minmax(0, .84fr); gap: 22px; padding-block: 52px; }
   .hero-actions { display: flex; flex-wrap: wrap; }
-  .about-grid, .prize-grid, .registration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+  .about-grid, .registration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
   .registration-grid { grid-template-columns: minmax(0, .64fr) minmax(0, 1.36fr); }
 }
 @media (min-width: 900px) {
@@ -221,7 +217,7 @@ html[data-menu-open] .mobile-bar, .floating-chat { display: none; }
   .header-cta { display: inline-flex; flex: none; }
   .hamburger, .mobile-bar { display: none; }
   .floating-chat { display: inline-flex; position: fixed; right: 24px; bottom: 24px; z-index: 10; width: 58px; height: 58px; box-shadow: 0 8px 20px #00035a45; }
-  .why-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .segments { position: static; width: min(100%, 360px); }
 }

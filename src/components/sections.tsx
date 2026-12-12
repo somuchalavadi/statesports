@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { CalendarDays, MapPin, Medal, Target, Trophy, UsersRound } from "lucide-react";
-import { allCategories, cashCategories, cashPool, copy, event, eventDate, mapsLink, medalCategories, money, phoneHref, podiumPrizes, venue, weekday, type Photo } from "../config/event";
+import { CalendarDays, MapPin, Target, Trophy, UsersRound } from "lucide-react";
+import { allCategories, copy, event, eventDate, mapsLink, money, phoneHref, podiumPrizes, venue, weekday, type Photo } from "../config/event";
 import { EventActions, FloatingWhatsApp } from "./interactions";
 import { DocumentsNotice } from "./documents-notice";
 import { PhotoGallery } from "./photo-gallery";
@@ -32,7 +32,7 @@ function CollageSlide({ big, small, main = false }: { big: Photo; small: Photo; 
       <EventPhoto photo={big} className="throw-photo" main={main} />
       <span className="photo-date">{eventDate} · {event.city}</span>
     </div>
-    <EventPhoto photo={small} className="medal-photo" />
+    <EventPhoto photo={small} className="small-photo" />
   </div>;
 }
 
@@ -43,8 +43,8 @@ export function HeroCollage() {
       <path d="m550 40 17 10-17 11" stroke="#F2B705" strokeWidth="3" />
     </svg>;
   return <PhotoGallery backdrop={trackArt}>
-    <CollageSlide big={event.photos.championMedal} small={event.photos.championTrophy} main />
-    <CollageSlide big={event.photos.throw} small={event.photos.medal} />
+    <CollageSlide big={event.photos.championPortrait} small={event.photos.championTrophy} main />
+    <CollageSlide big={event.photos.throw} small={event.photos.smile} />
   </PhotoGallery>;
 }
 
@@ -89,8 +89,7 @@ export function WhenWhere() {
 export function WhyCards() {
   const reasons = [
     { title: "First in Karnataka", icon: Target, text: "A javelin throw competition." },
-    { title: "Prizes", icon: Trophy, text: event.showPrizeAmounts ? `${cashCategories.length} cash prize categories with a total pool of ${money(cashPool)}.` : event.prizeMessage },
-    { title: "Medals too", icon: Medal, text: "Medals for the top three in U10 Ball Throw and 35 and above Kids Javelin." },
+    { title: "Prizes", icon: Trophy, text: event.prizeMessage },
     { title: "Boys and girls", icon: UsersRound, text: "Categories for boys and girls from under 10 to 35 and above." },
   ];
   return <section className="section wash"><div className="wrap"><h2>Why throw at Sirsi</h2><div className="why-grid">
@@ -99,27 +98,22 @@ export function WhyCards() {
 }
 
 function Podium() {
-  return <ol className="podium" aria-label="Prizes in each cash category">
-    {[1, 0, 2].map((index) => <li key={index} className={`podium-${index}`}><Medal aria-hidden="true" /><strong>{money(podiumPrizes[index])}</strong><span>{["1st", "2nd", "3rd"][index]} place</span></li>)}
+  return <ol className="podium" aria-label="Prize money by place">
+    {[1, 0, 2].map((index) => <li key={index} className={`podium-${index}`}><Trophy aria-hidden="true" /><strong>{money(podiumPrizes[index])}</strong><span>{["1st", "2nd", "3rd"][index]} place</span></li>)}
   </ol>;
 }
 
 export function Prizes() {
-  const groups = [
-    { label: "Cash prize categories", entries: cashCategories },
-    { label: "Medal categories", entries: medalCategories },
-  ];
   return <section id="prizes" className="section prizes dark"><div className="wrap">
-    <h2>Prizes</h2>
-    {event.showPrizeAmounts ? <div className="prize-grid"><Podium />
-      <div className="pool"><span>Total cash prize pool</span><strong>{money(cashPool)}</strong><p>Across {cashCategories.length} cash prize categories</p></div>
-    </div> : <p className="prize-message">{event.prizeMessage}</p>}
-    <div className="prize-groups">
-      {groups.map(({ label, entries }) =>
-        <div key={label}><h3>{label}</h3><ul className="chips">
-          {entries.map((category) => <li key={`${category.gender}-${category.id}`}>{category.gender} · {category.age}</li>)}
-        </ul></div>)}
+    <div className="prize-summary">
+      <Trophy aria-hidden="true" />
+      <div>
+        <h2>Prizes</h2>
+        <p className="prize-message">{event.prizeMessage}</p>
+        <a className="cta outline" href="#categories">View categories</a>
+      </div>
     </div>
+    {event.showPrizeAmounts && <Podium />}
   </div></section>;
 }
 

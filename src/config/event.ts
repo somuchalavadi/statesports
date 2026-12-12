@@ -1,22 +1,19 @@
 export const genders = ["Boys", "Girls"] as const;
 export type Gender = (typeof genders)[number];
-type Cash = readonly [number, number, number];
 type AgeRule = { onOrAfter: string } | { after: string; before: string } | { onOrBefore: string };
 type CategoryDefinition = {
   id: string;
   age: string;
   ageRule: AgeRule;
   events: Record<Gender, string>;
-  cash?: Cash;
 };
 
-const cashPrizes = [3000, 2000, 1000] as const;
 const categories: CategoryDefinition[] = [
   { id: "u10", age: "U10", ageRule: { onOrAfter: "2016-12-27" }, events: { Boys: "Ball Throw", Girls: "Ball Throw" } },
-  { id: "u14", age: "U14", ageRule: { onOrAfter: "2012-12-27" }, events: { Boys: "Kids Javelin", Girls: "Kids Javelin" }, cash: cashPrizes },
-  { id: "u16", age: "U16", ageRule: { onOrAfter: "2010-12-27" }, events: { Boys: "600 gm Javelin", Girls: "500 gm Javelin" }, cash: cashPrizes },
-  { id: "u18", age: "U18", ageRule: { onOrAfter: "2008-12-27" }, events: { Boys: "700 gm Javelin", Girls: "600 gm Javelin" }, cash: cashPrizes },
-  { id: "18-plus", age: "18 and above", ageRule: { after: "1991-12-27", before: "2008-12-27" }, events: { Boys: "800 gm Javelin", Girls: "600 gm Javelin" }, cash: cashPrizes },
+  { id: "u14", age: "U14", ageRule: { onOrAfter: "2012-12-27" }, events: { Boys: "Kids Javelin", Girls: "Kids Javelin" } },
+  { id: "u16", age: "U16", ageRule: { onOrAfter: "2010-12-27" }, events: { Boys: "600 gm Javelin", Girls: "500 gm Javelin" } },
+  { id: "u18", age: "U18", ageRule: { onOrAfter: "2008-12-27" }, events: { Boys: "700 gm Javelin", Girls: "600 gm Javelin" } },
+  { id: "18-plus", age: "18 and above", ageRule: { after: "1991-12-27", before: "2008-12-27" }, events: { Boys: "800 gm Javelin", Girls: "600 gm Javelin" } },
   { id: "35-plus", age: "35 and above", ageRule: { onOrBefore: "1991-12-27" }, events: { Boys: "Kids Javelin", Girls: "Kids Javelin" } },
 ];
 
@@ -48,6 +45,8 @@ export const event = {
   entryFee: 100,
   showPrizeAmounts: false,
   prizeMessage: "Prize money will be given to the winners.",
+  prizeTag: "Prize money",
+  prizeCardMessage: "Prize money for the winners",
   email: "rajprithvi6391@gmail.com",
   phones: ["+91 86601 40252", "+91 86601 17658"],
   claim: "First time in Karnataka's history",
@@ -64,8 +63,8 @@ export const event = {
   photoUsageRights: pending,
   photos: {
     throw: { file: "hero-throw", width: 800, height: 1067, alt: "Athlete in a blue vest and bib 1446 holding a javelin overhead" },
-    medal: { file: "hero-medal", width: 800, height: 593, alt: "Athlete biting a medal and raising two fingers in a V sign" },
-    championMedal: { file: "champion-1", width: 800, height: 779, alt: "Athlete with a tricolour draped over his shoulders holding up a medal on a Delhi 2010 ribbon" },
+    smile: { file: "hero-medal", width: 800, height: 593, alt: "Athlete biting a medal and raising two fingers in a V sign" },
+    championPortrait: { file: "champion-1", width: 800, height: 779, alt: "Athlete with a tricolour draped over his shoulders holding up a medal on a Delhi 2010 ribbon" },
     championTrophy: { file: "champion-2", width: 800, height: 799, alt: "Man in a navy blazer and red tie holding a large silver trophy" },
   } satisfies Record<string, Photo>,
   champion: {
@@ -88,10 +87,7 @@ export const allCategories = genders.flatMap((gender) =>
   ageGroups.map(({ events, ...category }) => ({ ...category, gender, title: events[gender] }))
 );
 export type Category = (typeof allCategories)[number];
-export const cashCategories = allCategories.filter((category) => category.cash);
-export const medalCategories = allCategories.filter((category) => !category.cash);
-export const cashPool = cashCategories.reduce((total, category) => total + (category.cash?.reduce((sum, value) => sum + value, 0) ?? 0), 0);
-export const podiumPrizes = cashPrizes;
+export const podiumPrizes = [3000, 2000, 1000] as const;
 const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 export const money = (value: number) => rupees.format(value);
 export const placeYear = `${event.city} ${event.day.slice(0, 4)}`;
